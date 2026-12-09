@@ -1,0 +1,14 @@
+
+{
+  "name": "puffin-x-server",
+  "version": "1.0.0",
+  "description": "Puffin X Cloud Browser",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "playwright": "1.56.1"
+  }
+}

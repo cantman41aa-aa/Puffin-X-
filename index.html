@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Puffin X</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px 18px;
+  background: #172438;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #36d6c3;
+}
+
+.status {
+  color: #42d99b;
+  font-size: 12px;
+}
+
+.search {
+  display: flex;
+  margin: 22px 14px;
+  background: #26364c;
+  border-radius: 14px;
+  padding: 6px;
+}
+
+input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: white;
+  padding: 13px 10px;
+  font-size: 15px;
+}
+
+button {
+  border: 0;
+  background: #36d6c3;
+  color: #10202c;
+  border-radius: 10px;
+  padding: 0 17px;
+  font-weight: bold;
+}
+
+main {
+  text-align: center;
+  padding: 35px 18px;
+}
+
+main h1 {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+main p {
+  color: #a9b8ca;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 35px;
+}
+
+.shortcut {
+  background: #1d2c40;
+  padding: 23px 10px;
+  border-radius: 15px;
+  font-size: 16px;
+}
+
+.shortcut span {
+  display: block;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+footer {
+  text-align: center;
+  color: #8192a8;
+  font-size: 12px;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PUFFIN X</div>
+  <div class="status">● Cloud Browser</div>
+</header>
+
+<div class="search">
+  <input id="address"
+  placeholder="ابحث أو أدخل عنوان الموقع">
+  <button onclick="go()">اذهب</button>
+</div>
+
+<main>
+  <h1>PUFFIN X</h1>
+  <p>تصفح الإنترنت بطريقة جديدة</p>
+
+  <div class="shortcuts">
+    <div class="shortcut" onclick="search('google.com')">
+      <span>🔍</span>
+      Google
+    </div>
+
+    <div class="shortcut" onclick="search('youtube.com')">
+      <span>▶️</span>
+      YouTube
+    </div>
+
+    <div class="shortcut" onclick="search('wikipedia.org')">
+      <span>🌐</span>
+      Wikipedia
+    </div>
+
+    <div class="shortcut" onclick="search('bing.com')">
+      <span>🔎</span>
+      Bing
+    </div>
+  </div>
+</main>
+
+<footer>
+Puffin X Cloud Browser
+<br><br>
+Version 1.0
+</footer>
+
+<script>
+function search(site) {
+  document.getElementById("address").value = site;
+  go();
+}
+
+function go() {
+  let value = document.getElementById("address").value.trim();
+
+  if (!value) return;
+
+  if (!value.includes(".")) {
+    value = "https://www.google.com/search?q=" +
+      encodeURIComponent(value);
+  } else if (!value.startsWith("http")) {
+    value = "https://" + value;
+  }
+
+  window.open(value, "_blank");
+}
+</script>
+
+</body>
+</html>
